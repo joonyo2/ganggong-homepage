@@ -1,0 +1,38 @@
+# 강공회 홈페이지 — Apache 설정 (Phase 0)
+
+# 기본 인덱스
+DirectoryIndex index.php index.html
+
+# 디렉토리 리스팅 차단
+Options -Indexes
+
+# 보안 헤더
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 민감 파일 직접 접근 차단
+<FilesMatch "^\.(htaccess|env|git)|\.(md|sql|log|ini|sample)$">
+  Require all denied
+</FilesMatch>
+
+# UTF-8 기본
+AddDefaultCharset UTF-8
+
+# 캐시 (정적 자원)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png  "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css   "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# 설정 파일 직접 접근 차단
+<FilesMatch "^(config|config\.sample)\.php$">
+  Require all denied
+</FilesMatch>

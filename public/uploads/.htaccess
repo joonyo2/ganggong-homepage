@@ -1,0 +1,13 @@
+# 업로드 폴더에서는 어떤 스크립트도 실행하지 않는다.
+# 이미지로 위장한 PHP가 올라가더라도 실행되지 않게 하는 마지막 방어선.
+#
+# ⚠️ php_flag / php_value 는 쓰지 않는다 — PHP가 모듈이 아닌 CGI·FPM 으로 도는 호스팅에서
+#    500 Internal Server Error 를 낸다 (닷홈에서 실제로 발생).
+<FilesMatch "\.(php|phtml|php[0-9]|phps|pl|py|cgi|sh|htaccess)$">
+  Require all denied
+</FilesMatch>
+
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .cgi .pl .py
+AddType text/plain .php .php3 .php4 .php5 .php7 .phtml .phps .pl .py .cgi .sh
+
+Options -Indexes
